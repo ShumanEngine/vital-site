@@ -124,6 +124,12 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       </section>
     </div>
 
+    <section class="card" aria-label="מודעות ממומנות">
+      <h2>מודעות ממומנות</h2>
+      <div id="ads"></div>
+      <p class="note" id="ads-note"></p>
+    </section>
+
     <section class="card" aria-label="שווי עסקאות" id="pipe-card">
       <h2>שווי עסקאות לפי שלב</h2>
       <div class="pipe" id="pipe"></div>
@@ -193,6 +199,9 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       pipeline: { reached:n(1450000), reached_n:sum('reached'), replied:n(620000), replied_n:sum('replied'), meeting:n(310000), meeting_n:sum('meeting'), quoted_n:n(19), quoted_setup_min:n(48000), quoted_setup_max:n(96000), quoted_monthly_min:n(9000), quoted_monthly_max:n(21000) },
       ab: [{ name:'שורת נושא: ממצא מול שאלה', status:'running', variants:[{ variant:'A', desc:'נושא עם הממצא', queued:60, sent:48, replied:5 }, { variant:'B', desc:'נושא כשאלה', queued:60, sent:47, replied:9 }] },
            { name:'מייל ארוך מול קצר', status:'finished', winner:'B', variants:[{ variant:'A', desc:'ארוך, פותח בהיכרות', queued:50, sent:50, replied:3 }, { variant:'B', desc:'קצר, פותח בממצא', queued:50, sent:50, replied:8 }] }],
+      ads: { campaigns: [{ code:'FB1', name:'מודעת היכרות', platform:'facebook', budget:300, inquiries:n(24), handled:n(21), cost_per_inquiry: n(24) ? Math.round(300 / n(24) * 10) / 10 : null },
+                         { code:'IG1', name:'סרטון לפני ואחרי', platform:'instagram', budget:200, inquiries:n(11), handled:n(9), cost_per_inquiry: n(11) ? Math.round(200 / n(11) * 10) / 10 : null }],
+             paid_total: n(35), paid_unmatched: 0, by_source: { paid_ad: n(35), whatsapp_direct: n(18), site: n(9), google: n(6) } },
       health: { total:412, pass:409, dkim:409, spf:405, reports:24, policy:'quarantine', score:99.3, last_report:new Date().toISOString() },
       recent: [['היום','מרפאת שיניים לדוגמה','whatsapp','פגישה'],['היום','יקב בוטיק לדוגמה','email','ענה'],['אתמול','קליניקה לדוגמה','referral','לקוח'],['אתמול','חשמלאי לדוגמה','google','נשלח'],['לפני יומיים','אולם אירועים לדוגמה','site','הצעת מחיר']]
         .map(function(r, i){ var d = new Date(); d.setDate(d.getDate() - [0,0,1,1,2][i]); return { date:d.toISOString(), business:r[1], channel:r[2], stage:r[3] }; })
@@ -277,6 +286,20 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       w.append(top, bar, el('div','d', i ? ((steps[i-1][1] || 0) - (s[1] || 0)) + ' לא התקדמו' : ''));
       f.append(w);
     });
+
+    var ads = d.ads || {}, abx = $('ads'); abx.replaceChildren();
+    var SRC = { paid_ad:'מודעה ממומנת', whatsapp_direct:'וואטסאפ ישיר', site:'אתר', google:'גוגל', linkedin:'לינקדאין', code:'קוד אחר', unknown:'לא ידוע' };
+    (ads.campaigns || []).forEach(function(c){
+      var r = el('div', 'q'), left = el('div');
+      left.append(el('b', null, c.name), el('div', 'sub', (c.platform === 'instagram' ? 'אינסטגרם' : 'פייסבוק') + ' · קוד ' + c.code + (c.budget != null ? ' · תקציב ' + ils(c.budget) : '')));
+      var right = el('div'); right.style.textAlign = 'left';
+      right.append(el('b', null, c.inquiries + ' פניות'), el('div', 'sub', c.cost_per_inquiry != null ? (ils(c.cost_per_inquiry) + ' לפנייה · ' + c.handled + ' טופלו') : 'עוד אין פניות'));
+      r.append(left, right); abx.append(r);
+    });
+    if (!(ads.campaigns || []).length) abx.append(el('div', 'empty', 'אין מודעות פעילות.'));
+    var bs = ads.by_source || {}, parts = Object.keys(bs).map(function(k){ return (SRC[k] || k) + ': ' + bs[k]; });
+    $('ads-note').textContent = (ads.paid_unmatched ? ('עוד ' + ads.paid_unmatched + ' פניות ממודעות שלא שויכו לקמפיין. ') : '') +
+      (parts.length ? ('פניות חדשות בתקופה לפי מקור – ' + parts.join(' · ') + '.') : 'פניות חדשות יופיעו כאן לפי המקור שלהן, אחרי שהמודעה תעלה.');
 
     var p = d.pipeline || {}, pb = $('pipe'); pb.replaceChildren();
     [['פנית אליהם', ils(p.reached), p.reached_n + ' לידים'], ['ענו', ils(p.replied), p.replied_n + ' לידים'], ['פגישה', ils(p.meeting), p.meeting_n + ' לידים'],
