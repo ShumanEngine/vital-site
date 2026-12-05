@@ -23,12 +23,16 @@ h1{margin:0;font-size:26px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
 .btn{background:var(--deep);color:#fff;font-weight:700;padding:12px 20px;min-height:46px;font-size:15px}
 .btn.ghost{background:#fff;color:var(--body);border:1px solid var(--line);font-weight:500;padding:8px 14px;min-height:40px;font-size:13px}
+.btn.ghost[aria-pressed="true"]{background:#FFF1D6;border-color:#F3C77A;color:#8A4B00;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.banner{background:#FFF1D6;color:#8A4B00;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .kpi .l{font-size:13px;color:var(--muted)}.kpi .v{font-size:30px;font-weight:700;margin-top:2px}.kpi .s{font-size:12px;color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .row>.card{flex:1 1 340px;min-width:0}
 h2{margin:0 0 10px;font-size:17px}
+h3{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:500}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
 .ch{display:grid;grid-template-columns:90px minmax(0,1fr) 112px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #EEF2F5}
 .ch:last-of-type{border-bottom:0}
@@ -37,25 +41,43 @@ h2{margin:0 0 10px;font-size:17px}
 .num{font-size:13px;line-height:1.4}.num b{font-size:15px}
 .fn{margin-bottom:10px}.fn .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
 .fn .bar{height:28px}.fn .d{font-size:12px;color:#8A4B00;min-height:15px;margin-top:3px}
-.q{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #EEF2F5;font-size:14px}.q:last-child{border-bottom:0}.q b{font-size:20px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #EEF2F5;font-size:14px}.q:last-child{border-bottom:0}.q b{font-size:20px}
+.todo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.todo .col{min-width:0}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF2F5;font-size:14px}
+.item:last-child{border-bottom:0}
+.item small{color:var(--muted);font-size:12px;white-space:nowrap}
+.item a{color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
 th{text-align:right;font-weight:500;color:var(--muted);background:#F7F9FB;padding:10px 14px}
 td{padding:10px 14px;border-top:1px solid #EEF2F5}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#EAF1F7;color:#16324D}
-.pill.ok{background:#DDF5EE;color:#0B5E54}.pill.win{background:var(--deep);color:#fff}
+.pill.ok{background:#DDF5EE;color:#0B5E54}.pill.win{background:var(--deep);color:#fff}.pill.warn{background:#FFF1D6;color:#8A4B00}
 .note{font-size:13px;color:var(--body);line-height:1.6;margin:10px 0 0}
+.health{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.health svg{flex:none}
+.hl{font-size:22px;font-weight:700}
+.ab{padding:12px 0;border-bottom:1px solid #EEF2F5}.ab:last-child{border-bottom:0}
+.abv{display:grid;grid-template-columns:28px minmax(0,1fr) 120px;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.abv .tag{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pipe .v{font-size:22px;font-weight:700;margin-top:2px}
 .login{max-width:440px;margin:12vh auto 0;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
 .msg{font-size:14px;color:var(--body);min-height:20px}
 .hide{display:none!important}
 .empty{color:var(--muted);font-size:14px;padding:8px 0}
-@media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{grid-template-columns:70px minmax(0,1fr) 96px}}
+@media (max-width:600px){.todo{grid-template-columns:1fr!important}}
+@media (max-width:900px){.kpis,.todo,.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{grid-template-columns:70px minmax(0,1fr) 96px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#10243A"/><path d="M6 17h6l4 8 6-16 3 8h3" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linejoin="round"/></svg><span class="lat">Vital Systems</span></div>
-    <button id="logout" class="btn ghost hide" type="button">יציאה</button>
+    <div class="tools">
+      <button id="demo" class="btn ghost hide" type="button" aria-pressed="false">מצב הדגמה</button>
+      <button id="logout" class="btn ghost hide" type="button">יציאה</button>
+    </div>
   </div>
 
   <section id="login" class="login card hide" aria-label="כניסה">
@@ -66,8 +88,9 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
   </section>
 
   <main id="app" class="hide" style="display:flex;flex-direction:column;gap:18px">
+    <div id="banner" class="banner hide">מצב הדגמה: כל הנתונים במסך הם לדוגמה ואינם של עסק אמיתי.</div>
     <div class="top">
-      <div><h1>מאיפה מגיעים הלקוחות של Vital</h1><div class="sub" id="since"></div></div>
+      <div><h1 id="title">מאיפה מגיעים הלקוחות של Vital</h1><div class="sub" id="since"></div></div>
       <div class="seg" role="group" aria-label="תקופה">
         <button type="button" data-d="7" aria-pressed="false">7 ימים</button>
         <button type="button" data-d="30" aria-pressed="true">30 יום</button>
@@ -75,6 +98,16 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
         <button type="button" data-d="0" aria-pressed="false">הכול</button>
       </div>
     </div>
+
+    <section class="card" aria-label="מה לעשות היום">
+      <h2>מה לעשות היום</h2>
+      <div class="todo">
+        <div class="col"><h3>ענו ומחכים לך</h3><div id="t-await"></div></div>
+        <div class="col"><h3>פולואפ שהגיע זמנו</h3><div id="t-follow"></div></div>
+        <div class="col"><h3>שיחות להיום <span id="t-calls-n"></span></h3><div id="t-calls"></div></div>
+        <div class="col"><h3>פגישות השבוע</h3><div id="t-meet"></div></div>
+      </div>
+    </section>
 
     <section class="kpis" aria-label="סיכום" id="kpis"></section>
 
@@ -88,6 +121,23 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       <section class="card" style="flex:2 1 300px" aria-label="מסלול">
         <h2>מה קורה לליד</h2>
         <div id="funnel"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-label="שווי עסקאות" id="pipe-card">
+      <h2>שווי עסקאות לפי שלב</h2>
+      <div class="pipe" id="pipe"></div>
+      <p class="note">לפי ההערכה שנשמרה לכל ליד. ההצעות מוצגות כטווח: הקמה + חודשי.</p>
+    </section>
+
+    <div class="row">
+      <section class="card" style="flex:3 1 480px" aria-label="ניסויי A/B">
+        <h2>ניסויי A/B במיילים</h2>
+        <div id="ab"></div>
+      </section>
+      <section class="card" style="flex:2 1 320px" aria-label="בריאות הדומיין">
+        <h2>בריאות הדומיין</h2>
+        <div class="health" id="health"></div>
       </section>
     </div>
 
@@ -111,22 +161,94 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
   var OWNER = 'raz@vitalsystems.co.il';
   var sb = window.supabase.createClient('https://ykbspvqkgmjxdfgtsrou.supabase.co', 'sb_publishable_xAL_aB-RGCLQJP9FvzXy-w_tl1vWkIC');
   var $ = function(id){ return document.getElementById(id); };
-  var CH = { email:'מייל', whatsapp:'וואטסאפ', phone:'טלפון', linkedin:'לינקדאין' };
-  var days = 30;
+  var CH = { email:'מייל', whatsapp:'וואטסאפ', phone:'טלפון', linkedin:'לינקדאין', site:'אתר', google:'גוגל', facebook:'פייסבוק', referral:'המלצה' };
+  var days = 30, demo = /[?&]demo=1/.test(location.search), signedIn = false;
 
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; }
   function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '—'; }
-  function show(which){ $('login').classList.toggle('hide', which !== 'login'); $('app').classList.toggle('hide', which !== 'app'); $('logout').classList.toggle('hide', which !== 'app'); }
+  function ils(n){ return '₪' + Math.round(n || 0).toLocaleString('he-IL'); }
+  function d8(s){ return s ? new Date(s).toLocaleDateString('he-IL', { day:'numeric', month:'numeric' }) : ''; }
+  function show(which){
+    $('login').classList.toggle('hide', which !== 'login'); $('app').classList.toggle('hide', which !== 'app');
+    $('logout').classList.toggle('hide', !(which === 'app' && signedIn)); $('demo').classList.toggle('hide', !(which === 'app' && signedIn));
+  }
+
+  function demoData(){
+    var f = { 7: 0.25, 30: 1, 90: 2.8, 0: 4 }[days], n = function(x){ return Math.max(0, Math.round(x * f)); };
+    var chans = [['whatsapp',52,24,12,7,4],['google',38,15,9,5,3],['site',24,8,4,2,1],['facebook',19,4,2,1,0],['referral',11,8,6,4,3]]
+      .map(function(c){ return { channel:c[0], reached:n(c[1]), replied:n(c[2]), meeting:n(c[3]), quoted:n(c[4]), won:n(c[5]) }; });
+    var sum = function(k){ return chans.reduce(function(a, c){ return a + c[k]; }, 0); };
+    var since = new Date(); since.setDate(since.getDate() - (days || 365));
+    return {
+      demo: true, since: since.toISOString(), channels: chans, inbound: n(31),
+      totals: { reached: sum('reached'), replied: sum('replied'), meeting: sum('meeting'), quoted: sum('quoted'), won: sum('won') },
+      queue: { emails_waiting: 12, calls_to_report: 4 },
+      today: {
+        awaiting_me: [{ business:'מרפאת שיניים לדוגמה', channel:'whatsapp', date:new Date().toISOString() }, { business:'יקב בוטיק לדוגמה', channel:'email', date:new Date().toISOString() }],
+        followups: [{ business:'סטודיו פילאטיס לדוגמה', date:new Date().toISOString() }, { business:'אולם אירועים לדוגמה', date:new Date().toISOString() }],
+        calls: [{ business:'חשמלאי לדוגמה', phone:'050-0000001' }, { business:'מספרה לדוגמה', phone:'050-0000002' }, { business:'צימר לדוגמה', phone:'050-0000003' }],
+        calls_total: 4,
+        meetings: [{ business:'קליניקה לדוגמה', date:new Date(Date.now() + 864e5).toISOString(), action:'שיחת היכרות' }]
+      },
+      pipeline: { reached:n(1450000), reached_n:sum('reached'), replied:n(620000), replied_n:sum('replied'), meeting:n(310000), meeting_n:sum('meeting'), quoted_n:n(19), quoted_setup_min:n(48000), quoted_setup_max:n(96000), quoted_monthly_min:n(9000), quoted_monthly_max:n(21000) },
+      ab: [{ name:'שורת נושא: ממצא מול שאלה', status:'running', variants:[{ variant:'A', desc:'נושא עם הממצא', queued:60, sent:48, replied:5 }, { variant:'B', desc:'נושא כשאלה', queued:60, sent:47, replied:9 }] },
+           { name:'מייל ארוך מול קצר', status:'finished', winner:'B', variants:[{ variant:'A', desc:'ארוך, פותח בהיכרות', queued:50, sent:50, replied:3 }, { variant:'B', desc:'קצר, פותח בממצא', queued:50, sent:50, replied:8 }] }],
+      health: { total:412, pass:409, dkim:409, spf:405, reports:24, policy:'quarantine', score:99.3, last_report:new Date().toISOString() },
+      recent: [['היום','מרפאת שיניים לדוגמה','whatsapp','פגישה'],['היום','יקב בוטיק לדוגמה','email','ענה'],['אתמול','קליניקה לדוגמה','referral','לקוח'],['אתמול','חשמלאי לדוגמה','google','נשלח'],['לפני יומיים','אולם אירועים לדוגמה','site','הצעת מחיר']]
+        .map(function(r, i){ var d = new Date(); d.setDate(d.getDate() - [0,0,1,1,2][i]); return { date:d.toISOString(), business:r[1], channel:r[2], stage:r[3] }; })
+    };
+  }
 
   async function load(){
+    if (demo) { render(demoData()); show('app'); return; }
     var r = await sb.rpc('owner_dashboard_data', { days: days });
     if (r.error) { show('login'); $('msg').textContent = 'אין הרשאה לחשבון הזה.'; return; }
     render(r.data); show('app');
   }
 
+  function list(box, items, make, emptyText){
+    box.replaceChildren();
+    if (!items || !items.length) { box.append(el('div', 'empty', emptyText)); return; }
+    items.forEach(function(x){ box.append(make(x)); });
+  }
+
+  function gauge(score){
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
+    s.setAttribute('width', '180'); s.setAttribute('height', '108'); s.setAttribute('viewBox', '0 0 180 108');
+    s.setAttribute('role', 'img'); s.setAttribute('aria-label', score == null ? 'אין עדיין נתונים' : ('ציון ' + score + ' מתוך 100'));
+    var segs = [['#DC2626', 0, 1/3], ['#F59E0B', 1/3, 2/3], ['#16A34A', 2/3, 1]];
+    function pt(fr, r){ var a = Math.PI * (1 - fr); return [90 + r * Math.cos(a), 95 - r * Math.sin(a)]; }
+    segs.forEach(function(g){
+      var a = pt(g[1], 72), b = pt(g[2], 72), p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M' + a[0] + ' ' + a[1] + ' A72 72 0 0 1 ' + b[0] + ' ' + b[1]);
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', g[0]); p.setAttribute('stroke-width', '16'); s.append(p);
+    });
+    if (score != null) {
+      var fr = score >= 98 ? 2/3 + Math.min(1, (score - 98) / 2) / 3 : score >= 90 ? 1/3 + (score - 90) / 8 / 3 : Math.max(0, (score - 50) / 40) / 3, tip = pt(fr, 60), ln = document.createElementNS(ns, 'line');
+      ln.setAttribute('x1', '90'); ln.setAttribute('y1', '95'); ln.setAttribute('x2', tip[0]); ln.setAttribute('y2', tip[1]);
+      ln.setAttribute('stroke', '#10243A'); ln.setAttribute('stroke-width', '4'); ln.setAttribute('stroke-linecap', 'round'); s.append(ln);
+    }
+    var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', '90'); c.setAttribute('cy', '95'); c.setAttribute('r', '7'); c.setAttribute('fill', '#10243A'); s.append(c);
+    return s;
+  }
+
   function render(d){
     var t = d.totals || {};
+    $('banner').classList.toggle('hide', !d.demo);
+    $('pipe-card').classList.toggle('hide', !!d.demo);
+    $('title').textContent = d.demo ? 'מאיפה מגיעים הלקוחות' : 'מאיפה מגיעים הלקוחות של Vital';
     $('since').textContent = days ? ('מ-' + new Date(d.since).toLocaleDateString('he-IL') + ' ועד היום') : 'מאז ההתחלה';
+
+    var td = d.today || {};
+    list($('t-await'), td.awaiting_me, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business), el('small', null, (CH[x.channel] || x.channel) + ' · ' + d8(x.date))); return r; }, 'אין. כל התשובות טופלו.');
+    list($('t-follow'), td.followups, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business), el('small', null, d8(x.date))); return r; }, 'אין פולואפים להיום.');
+    list($('t-calls'), td.calls, function(x){
+      var r = el('div', 'item'); r.append(el('span', null, x.business));
+      if (x.phone) { var a = el('a', null, x.phone); a.href = 'tel:' + String(x.phone).replace(/[^0-9+]/g, ''); a.dir = 'ltr'; r.append(a); }
+      return r; }, 'אין שיחות להיום.');
+    $('t-calls-n').textContent = td.calls_total > (td.calls || []).length ? '(' + (td.calls || []).length + ' מתוך ' + td.calls_total + ')' : '';
+    list($('t-meet'), td.meetings, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business + (x.action ? ' – ' + x.action : '')), el('small', null, d8(x.date))); return r; }, 'אין פגישות בשבוע הקרוב.');
+
     var k = $('kpis'); k.replaceChildren();
     [['פנית אליהם', t.reached, 'לידים שקיבלו הודעה'], ['ענו', t.replied, pct(t.replied, t.reached) + ' מהלידים'], ['פגישות', t.meeting, pct(t.meeting, t.reached) + ' מהלידים'], ['הצעות מחיר', t.quoted, 'נשלחו'], ['לקוחות', t.won, pct(t.won, t.reached) + ' המרה']]
       .forEach(function(x){ var c = el('div', 'card kpi'); c.append(el('div','l',x[0]), el('div','v',x[1] || 0), el('div','s',x[2])); k.append(c); });
@@ -139,8 +261,7 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       a.style.cssText = 'background:var(--mint);width:' + (100 * c.reached / max) + '%';
       b.style.cssText = 'background:var(--deep);width:' + (100 * c.replied / max) + '%';
       bar.append(a, b);
-      var bb = el('b', null, c.replied); n.append(bb, document.createTextNode(' ענו מתוך ' + c.reached));
-      n.append(el('br'), el('span', null, c.meeting + ' פגישות · ' + c.quoted + ' הצעות'));
+      n.append(el('b', null, c.replied), document.createTextNode(' ענו מתוך ' + c.reached), el('br'), el('span', null, c.meeting + ' פגישות · ' + c.quoted + ' הצעות'));
       row.append(el('div', null, CH[c.channel] || c.channel), bar, n); box.append(row);
     });
     var best = chs.filter(function(c){ return c.reached >= 3; }).sort(function(x, y){ return y.replied / y.reached - x.replied / x.reached; })[0];
@@ -157,18 +278,51 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       f.append(w);
     });
 
+    var p = d.pipeline || {}, pb = $('pipe'); pb.replaceChildren();
+    [['פנית אליהם', ils(p.reached), p.reached_n + ' לידים'], ['ענו', ils(p.replied), p.replied_n + ' לידים'], ['פגישה', ils(p.meeting), p.meeting_n + ' לידים'],
+     ['הצעות פתוחות', p.quoted_n ? (ils(p.quoted_setup_min) + '–' + ils(p.quoted_setup_max)) : '—', p.quoted_n ? ('+ ' + ils(p.quoted_monthly_min) + '–' + ils(p.quoted_monthly_max) + ' לחודש · ' + p.quoted_n + ' הצעות') : 'אין הצעות פתוחות']]
+      .forEach(function(x){ var c = el('div'); c.append(el('div','sub',x[0]), el('div','v',x[1]), el('div','sub',x[2])); pb.append(c); });
+
+    var ab = $('ab'); ab.replaceChildren();
+    if (!(d.ab || []).length) ab.append(el('div', 'empty', 'אין ניסויים.'));
+    (d.ab || []).forEach(function(tst){
+      var w = el('div', 'ab'), hd = el('div', 'top');
+      var st = tst.status === 'running' ? ['רץ עכשיו', 'pill ok'] : ['הסתיים' + (tst.winner ? ' · ניצח ' + tst.winner : ''), 'pill'];
+      hd.append(el('b', null, tst.name), el('span', st[1], st[0])); w.append(hd);
+      var mx = Math.max.apply(null, tst.variants.map(function(v){ return v.sent ? v.replied / v.sent : 0; }).concat([0.0001]));
+      tst.variants.forEach(function(v){
+        var r = el('div', 'abv'), bar = el('div', 'bar'), fill = el('span');
+        fill.style.cssText = 'background:var(--deep);width:' + (v.sent ? 100 * (v.replied / v.sent) / mx : 0) + '%';
+        bar.append(fill); bar.title = v.desc || '';
+        var txt = v.sent ? (pct(v.replied, v.sent) + ' ענו · ' + v.replied + '/' + v.sent) : ('בתור: ' + v.queued + ', עוד לא נשלח');
+        r.append(el('span', 'tag', v.variant), bar, el('span', null, txt)); w.append(r);
+        var ds = el('div', 'sub', v.variant + ': ' + (v.desc || '')); ds.style.fontSize = '12px'; w.append(ds);
+      });
+      ab.append(w);
+    });
+
+    var h = d.health || {}, hb = $('health'); hb.replaceChildren();
+    var sc = h.score == null ? null : Number(h.score);
+    var lvl = sc == null ? ['אין עדיין נתונים', 'pill'] : sc >= 98 ? ['בריא', 'pill ok'] : sc >= 90 ? ['לשים לב', 'pill warn'] : ['בעיה', 'pill warn'];
+    var info = el('div');
+    var big = el('div', 'hl', sc == null ? '—' : (sc + '%'));
+    info.append(big, el('span', lvl[1], lvl[0]));
+    var pol = { none:'ניטור בלבד (p=none)', quarantine:'הסגר (p=quarantine)', reject:'חסימה (p=reject)' }[h.policy] || (h.policy || '—');
+    var det = el('p', 'note', h.total ? (h.pass + ' מתוך ' + h.total + ' מיילים עברו אימות ב-30 הימים האחרונים, לפי ' + h.reports + ' דוחות. מדיניות: ' + pol + '.') : 'הדוחות היומיים מ-Google ומ-Microsoft ייקלטו כאן אוטומטית.');
+    info.append(det); hb.append(gauge(sc), info);
+
     var q = $('queue'); q.replaceChildren();
     [['מיילים שמחכים לאישור שלך', d.queue.emails_waiting], ['שיחות טלפון לדווח', d.queue.calls_to_report], ['פניות נכנסות בתקופה', d.inbound]]
       .forEach(function(x){ var r = el('div','q'); r.append(el('span', null, x[0]), el('b', null, x[1] || 0)); q.append(r); });
 
     var tb = $('recent'); tb.replaceChildren();
     (d.recent || []).forEach(function(r){
-      var tr = el('tr'), st = el('span', 'pill' + (r.stage === 'לקוח' ? ' win' : (r.stage === 'נשלח' ? '' : ' ok')), r.stage), td = el('td');
-      td.append(st);
-      tr.append(el('td', null, new Date(r.date).toLocaleDateString('he-IL')), el('td', null, r.business), el('td', null, CH[r.channel] || r.channel), td);
+      var tr = el('tr'), st = el('span', 'pill' + (r.stage === 'לקוח' ? ' win' : (r.stage === 'נשלח' ? '' : ' ok')), r.stage), c = el('td');
+      c.append(st);
+      tr.append(el('td', null, new Date(r.date).toLocaleDateString('he-IL')), el('td', null, r.business), el('td', null, CH[r.channel] || r.channel), c);
       tb.append(tr);
     });
-    if (!(d.recent || []).length) { var tr = el('tr'), td = el('td','empty','אין פעילות בתקופה הזו.'); td.colSpan = 4; tr.append(td); tb.append(tr); }
+    if (!(d.recent || []).length) { var tr = el('tr'), e = el('td','empty','אין פעילות בתקופה הזו.'); e.colSpan = 4; tr.append(e); tb.append(tr); }
   }
 
   document.querySelectorAll('.seg button').forEach(function(b){
@@ -179,6 +333,8 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     });
   });
 
+  $('demo').addEventListener('click', function(){ demo = !demo; $('demo').setAttribute('aria-pressed', demo ? 'true' : 'false'); load(); });
+
   $('send').addEventListener('click', async function(){
     $('send').disabled = true; $('msg').textContent = 'שולח…';
     var r = await sb.auth.signInWithOtp({ email: OWNER, options: { emailRedirectTo: location.origin + '/dashboard/', shouldCreateUser: true } });
@@ -186,12 +342,14 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     $('send').disabled = false;
   });
 
-  $('logout').addEventListener('click', async function(){ await sb.auth.signOut(); show('login'); });
+  $('logout').addEventListener('click', async function(){ await sb.auth.signOut(); signedIn = false; demo = false; show('login'); });
 
-  sb.auth.onAuthStateChange(function(ev, session){ if (ev === 'SIGNED_IN' && session) load(); });
+  sb.auth.onAuthStateChange(function(ev, session){ if (ev === 'SIGNED_IN' && session) { signedIn = true; load(); } });
   sb.auth.getSession().then(function(r){
     var s = r.data && r.data.session;
-    if (s && s.user && s.user.email === OWNER) load(); else show('login');
+    signedIn = !!(s && s.user && s.user.email === OWNER);
+    $('demo').setAttribute('aria-pressed', demo ? 'true' : 'false');
+    if (signedIn || demo) load(); else show('login');
   });
 })();
 </script>
