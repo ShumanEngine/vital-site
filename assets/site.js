@@ -1,8 +1,8 @@
 /* Vital Systems – measurement + floating WhatsApp button.
    One file for all pages. Fill the two IDs below; an empty ID skips that tool. */
 (function () {
-  var GA4_ID = '';      // e.g. G-XXXXXXXXXX
-  var CLARITY_ID = '';  // e.g. abcd1234ef
+  var GA4_ID = 'G-XFGVKB2WJE';    // e.g. G-XXXXXXXXXX
+  var CLARITY_ID = 'zot0ydlsw3';  // e.g. abcd1234ef
   var WA = 'https://wa.me/972552528654';
 
   // Don't measure local previews.
