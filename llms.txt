@@ -2,27 +2,41 @@
 
 > Vital Systems (ויטל סיסטמס) היא סוכנות שיווק דיגיטלי ואוטומציות לעסקים קטנים ובינוניים בישראל. אנחנו מחברים שיווק שמביא פניות, מערכת לניהול לקוחות (CRM) ובוט וואטסאפ למערכת אחת, כך שאף פנייה לא הולכת לאיבוד.
 
-Vital Systems is a digital marketing and automation agency for small and medium businesses in Israel. It combines lead generation, a Hebrew CRM and WhatsApp bots and automations in one system. Founded by Raz Tzafrir (רז צפריר). Works with businesses all over Israel, by video call and WhatsApp.
+Vital Systems is a digital marketing and automation agency for small and medium businesses in Israel. It combines lead generation, a Hebrew CRM and WhatsApp bots and automations in one system. Founded by Raz Tzafrir (רז צפריר). Serves businesses all over Israel, by video call and WhatsApp. Slogan: Automations with a pulse.
 
 ## שירותים
 - שיווק ולידים: קמפיינים בגוגל ובמטא, דפי נחיתה ותוכן.
 - ניהול לקוחות ומכירות (CRM): כל פנייה מכל ערוץ במקום אחד, עד הסגירה.
 - אוטומציות ובוט וואטסאפ לעסק: מענה לשאלות נפוצות, קביעת תורים, תזכורות והצעות מחיר.
 - מיתוג ואתר: אתרים ודפי נחיתה שמותאמים לגוגל ולמנועי AI (SEO ו-GEO).
-- המספרים במקום אחד: לוח בקרה וסיכום שבועי.
+- המספרים במקום אחד: לוח בקרה ודוח חודשי.
 - פיתוח עסקי: תמחור, שותפויות ותוכנית צמיחה.
 
 ## תחומים
-יקבים, חקלאות ומזון; קליניקות ומטפלים; נדל"ן; מסעדות ובתי קפה; נותני שירות ובעלי מקצוע.
+יקבים, חקלאות ומזון; קליניקות ומטפלים; נדל"ן; מסעדות ובתי קפה; נותני שירות ובעלי מקצוע; קידום מוזיקאים.
 
-## תחומים נוספים
-- אוטומציה ושיווק לקליניקות (https://vitalsystems.co.il/clinics/): קביעת תורים אונליין, תזכורות בוואטסאפ, טופס קליטה דיגיטלי, ביקורות בגוגל ואתר שמביא מטופלים. לקליניקות, מרפאות שיניים, פסיכולוגים, פיזיותרפיסטים, מטפלים ומכוני יופי.
-- קידום מוזיקאים (https://vitalsystems.co.il/musicians/): בוקינג להופעות בעיקר בצפון, קידום הופעות ברשתות, רילס ותוכן, דף אמן וקהילת קהל בוואטסאפ. עובדים עם אמנים נבחרים.
+## אזור שירות
+כל הארץ. עסק שירות בלי כתובת ציבורית. שעות פעילות: ראשון עד חמישי, 09:00 עד 18:00.
 
 ## מחיר
-המחיר נקבע לפי היקף. אחרי שיחת היכרות ללא עלות (20 דקות) נשלחת הצעה כתובה במחיר קבוע. אין תמחור לפי מספר משתמשים.
+המחיר נקבע לפי היקף: מספר התהליכים, החיבורים למערכות, כמות הודעות הוואטסאפ ותחזוקה. אחרי שיחת היכרות ללא עלות (20 דקות) נשלחת הצעה כתובה במחיר קבוע. אין תמחור לפי מספר משתמשים.
 
-## קשר
-- אתר: https://vitalsystems.co.il/
-- וואטסאפ: https://wa.me/972552528654 (055-252-8654)
+## עמודים חשובים
+- [דף הבית](https://vitalsystems.co.il/)
+- [שיווק ואוטומציה לעסקים קטנים](https://vitalsystems.co.il/marketing-automation/)
+- [שירותים](https://vitalsystems.co.il/services/)
+- [לפי תחום](https://vitalsystems.co.il/industries/)
+- [אוטומציה ושיווק לנדל"ן](https://vitalsystems.co.il/industries/real-estate/)
+- [אוטומציה ושיווק לקליניקות](https://vitalsystems.co.il/clinics/)
+- [קידום מוזיקאים](https://vitalsystems.co.il/musicians/)
+- [כמה עולה אוטומציה לעסק קטן (מדריך)](https://vitalsystems.co.il/guides/automation-cost/)
+- [איך זה עובד](https://vitalsystems.co.il/process/)
+- [דוגמאות](https://vitalsystems.co.il/examples/)
+- [מי אנחנו](https://vitalsystems.co.il/about/)
+- [שאלות נפוצות](https://vitalsystems.co.il/faq/)
+- [צרו קשר](https://vitalsystems.co.il/contact/)
+
+## יצירת קשר
+- וואטסאפ וטלפון: 055-252-8654 (https://wa.me/972552528654)
+- מייל: raz@vitalsystems.co.il
 - קביעת שיחת היכרות: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1WJ5uwpZSthzxP-E3uQes1f2GxsuGj_B2JS0AfRZKQ2nBji2Ug1alQejsA65leKBruVEe9xMb1
