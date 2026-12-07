@@ -48,6 +48,17 @@ h3{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:500}
 .item:last-child{border-bottom:0}
 .item small{color:var(--muted);font-size:12px;white-space:nowrap}
 .item a{color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}
+.call{border-bottom:1px solid #EEF2F5;padding:0 0 9px}
+.call:last-child{border-bottom:0}
+.call .item{border-bottom:0;padding-bottom:3px}
+.call .about{font-size:13px;color:var(--body);line-height:1.5}
+.call .about b{font-weight:700;color:var(--ink)}
+.call details{margin-top:4px;font-size:13px}
+.call summary{cursor:pointer;color:var(--deep);font-weight:700;font-size:12.5px;padding:4px 0;min-height:24px}
+.call .sec{margin:6px 0 0}
+.call .sec b{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.call .sec p{margin:0;white-space:pre-line;line-height:1.55;color:var(--body)}
+.call .sec b.warn{color:#9A3412}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
 th{text-align:right;font-weight:500;color:var(--muted);background:#F7F9FB;padding:10px 14px}
 td{padding:10px 14px;border-top:1px solid #EEF2F5}
@@ -192,7 +203,7 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       today: {
         awaiting_me: [{ business:'מרפאת שיניים לדוגמה', channel:'whatsapp', date:new Date().toISOString() }, { business:'יקב בוטיק לדוגמה', channel:'email', date:new Date().toISOString() }],
         followups: [{ business:'סטודיו פילאטיס לדוגמה', date:new Date().toISOString() }, { business:'אולם אירועים לדוגמה', date:new Date().toISOString() }],
-        calls: [{ business:'חשמלאי לדוגמה', phone:'050-0000001' }, { business:'מספרה לדוגמה', phone:'050-0000002' }, { business:'צימר לדוגמה', phone:'050-0000003' }],
+        calls: [{ business:'חשמלאי לדוגמה', phone:'050-0000001', topic:'כשמחפשים חשמלאי בעיר, העסק לא מופיע בגוגל', offer:'כרטיס גוגל מסודר ודף נחיתה עם כפתור וואטסאפ', script:'שלום, מדבר רז מ-Vital Systems. ראיתי שכשמחפשים חשמלאי באזור שלך, העסק לא מופיע. אני מציע בדיקה חינמית של 20 דקות. מתי נוח לך השבוע?', email:'שלום,\nבדקתי איך העסק מופיע בגוגל, ומצאתי שכשמחפשים חשמלאי באזור הוא לא מופיע בתוצאות.\nאשמח להראות מה אפשר לתקן, בלי התחייבות.', email_sent:false }, { business:'מספרה לדוגמה', phone:'050-0000002', topic:'אין דרך לקבוע תור באינטרנט', offer:'קביעת תורים בוואטסאפ עם תזכורות', script:'שלום, מדבר רז מ-Vital Systems. ראיתי שאצלכם קובעים תור רק בטלפון. אני מציע בדיקה חינמית קצרה.' }, { business:'צימר לדוגמה', phone:'050-0000003', topic:'האתר לא מתאים לטלפון', offer:'אתר חדש עם הזמנה ישירה' }],
         calls_total: 4,
         meetings: [{ business:'קליניקה לדוגמה', date:new Date(Date.now() + 864e5).toISOString(), action:'שיחת היכרות' }]
       },
@@ -252,9 +263,20 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     list($('t-await'), td.awaiting_me, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business), el('small', null, (CH[x.channel] || x.channel) + ' · ' + d8(x.date))); return r; }, 'אין. כל התשובות טופלו.');
     list($('t-follow'), td.followups, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business), el('small', null, d8(x.date))); return r; }, 'אין פולואפים להיום.');
     list($('t-calls'), td.calls, function(x){
-      var r = el('div', 'item'); r.append(el('span', null, x.business));
+      var w = el('div', 'call'), r = el('div', 'item'); r.append(el('span', null, x.business));
       if (x.phone) { var a = el('a', null, x.phone); a.href = 'tel:' + String(x.phone).replace(/[^0-9+]/g, ''); a.dir = 'ltr'; r.append(a); }
-      return r; }, 'אין שיחות להיום.');
+      w.append(r);
+      var about = x.topic || x.offer;
+      if (about) { var ab = el('div', 'about'); ab.append(el('b', null, 'על מה: '), document.createTextNode(about)); w.append(ab); }
+      if (x.offer || x.script || x.email) {
+        var dt = el('details'); dt.append(el('summary', null, 'מה להגיד בשיחה'));
+        var sec = function(title, text, cls){ var b = el('div', 'sec'); b.append(el('b', cls || null, title), el('p', null, text)); dt.append(b); };
+        if (x.offer && x.topic) sec('מה להציע', x.offer);
+        if (x.script) sec('תסריט שיחה', x.script);
+        if (x.email) sec(x.email_sent ? 'המייל שנשלח אליהם' : 'המייל שהוכן להם (לא נשלח, אז לא להגיד "שלחתי לך")', x.email, x.email_sent ? null : 'warn');
+        w.append(dt);
+      }
+      return w; }, 'אין שיחות להיום.');
     $('t-calls-n').textContent = td.calls_total > (td.calls || []).length ? '(' + (td.calls || []).length + ' מתוך ' + td.calls_total + ')' : '';
     list($('t-meet'), td.meetings, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business + (x.action ? ' – ' + x.action : '')), el('small', null, d8(x.date))); return r; }, 'אין פגישות בשבוע הקרוב.');
 
