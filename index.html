@@ -629,10 +629,10 @@ function rect(x,y,w,h,v){for(var yy=y;yy<y+h-1;yy+=C)for(var xx=x;xx<x+w-1;xx+=C
 function at(cx,cy){var r=hero.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;if(g){g.tx=x;return;}if(px>=0){var d=Math.hypot(x-px,y-py),n=Math.min(60,Math.max(1,Math.ceil(d/(C/2))));for(var k=1;k<=n;k++)stamp(px+(x-px)*k/n,py+(y-py)*k/n);}else stamp(x,y);px=x;py=y;last=performance.now();}
 function ecg(u){if(u<.30)return 0;if(u<.36)return -.18*Math.sin((u-.30)/.06*Math.PI);if(u<.40)return 0;if(u<.43)return .25*(u-.40)/.03;if(u<.47)return .25-1.25*(u-.43)/.04;if(u<.51)return -1+1.25*(u-.47)/.04;if(u<.60)return .25*(1-(u-.51)/.09);if(u<.72)return -.22*Math.sin((u-.60)/.12*Math.PI);return 0;}
 function draw(){ctx.clearRect(0,0,W,H);for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var e=E[r*cols+c],x=c*C,y=r*C;if(e<.04){ctx.fillStyle='rgba(185,230,221,.10)';ctx.fillRect(x+3,y+3,2,2);continue;}var lv=Math.round(e*16);ctx.fillStyle=e>.6?'#B4F6EC':'#2DD4BF';for(var a=0;a<4;a++)for(var b=0;b<4;b++)if(B[b][a]<lv)ctx.fillRect(x+a*2,y+b*2,2,2);}}
-function build(){var bw=5*C,bh=2*C,gap=C,top=8*C,n=Math.max(4,Math.floor((W-4*C+gap)/(bw+gap))),left=Math.round((W-(n*(bw+gap)-gap))/2/C)*C,nr=Math.min(6,Math.max(3,Math.floor(H*.3/(bh+gap))));g.br=[];for(var r=0;r<nr;r++)for(var c=0;c<n;c++)g.br.push({x:left+c*(bw+gap),y:top+r*(bh+gap),w:bw,h:bh,v:.78-r*.07});}
+function build(){var bw=5*C,bh=2*C,gap=C,top=8*C,n=Math.max(4,Math.floor((W-4*C+gap)/(bw+gap))),left=Math.round((W-(n*(bw+gap)-gap))/2/C)*C,nr=Math.min(6,Math.max(3,Math.floor(g.H*.3/(bh+gap))));g.br=[];for(var r=0;r<nr;r++)for(var c=0;c<n;c++)g.br.push({x:left+c*(bw+gap),y:top+r*(bh+gap),w:bw,h:bh,v:.78-r*.07});}
 function burst(x,y,w,h,v,f){for(var yy=y;yy<y+h;yy+=C)for(var xx=x;xx<x+w;xx+=C)parts.push({x:xx+C/2,y:yy+C/2,vx:(Math.random()-.5)*260*f,vy:-(Math.random()*200+60)*f,l:1,v:v});}
 function dock(now){g.b={x:g.p.x,y:g.p.y-C,vx:0,vy:0,stuck:true,t:now};}
-function open(){if(W<240||H<240)return;hero.classList.add('playing');ui.hidden=false;parts=[];g={S:Math.max(280,Math.min(460,Math.min(W,H)*.9)),n:0,tx:W/2,k:0};g.p={x:W/2,w:Math.max(80,Math.min(140,W*.18)),y:Math.floor((H-6*C)/C)*C};build();dock(performance.now());scoreEl.textContent='0';}
+function open(){if(W<240||H<240)return;window.scrollTo(0,0);hero.classList.add('playing');var GH=Math.floor(Math.min(H,window.innerHeight-Math.max(0,hero.getBoundingClientRect().top))/C)*C;ui.hidden=false;parts=[];g={H:GH,S:Math.max(260,Math.min(460,Math.min(W,GH)*.85)),n:0,tx:W/2,k:0};g.p={x:W/2,w:Math.max(80,Math.min(140,W*.2)),y:GH-6*C};build();dock(performance.now());scoreEl.textContent='0';}
 function close(){g=null;parts=[];hero.classList.remove('playing');ui.hidden=true;btn.focus({preventScroll:true});}
 function step(now,dt){var p=g.p,b=g.b,R=C;g.tx+=g.k*700*dt;g.tx=Math.max(p.w/2,Math.min(W-p.w/2,g.tx));p.x+=(g.tx-p.x)*Math.min(1,dt*18);
 if(b.stuck){b.x=p.x;b.y=p.y-R;if(now-b.t>650){var a=(Math.random()-.5)*1.0;b.vx=g.S*Math.sin(a);b.vy=-g.S*Math.cos(a);b.stuck=false;}return;}
@@ -640,7 +640,7 @@ var m=Math.ceil(g.S*dt/4);for(var s=0;s<m;s++){b.x+=b.vx*dt/m;b.y+=b.vy*dt/m;
 if(b.x<R){b.x=R;b.vx=Math.abs(b.vx);}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx);}if(b.y<7*C){b.y=7*C;b.vy=Math.abs(b.vy);}
 if(b.vy>0&&b.y+R>=p.y&&b.y-R<=p.y+C&&Math.abs(b.x-p.x)<=p.w/2+R){var o=(b.x-p.x)/(p.w/2),an=Math.max(-1.1,Math.min(1.1,o*1.05));b.vx=g.S*Math.sin(an);b.vy=-g.S*Math.cos(an);b.y=p.y-R;}
 for(var i=0;i<g.br.length;i++){var q=g.br[i];if(b.x+R>q.x&&b.x-R<q.x+q.w&&b.y+R>q.y&&b.y-R<q.y+q.h){var ox=Math.min(b.x+R-q.x,q.x+q.w-(b.x-R)),oy=Math.min(b.y+R-q.y,q.y+q.h-(b.y-R));if(ox<oy)b.vx=-b.vx;else b.vy=-b.vy;g.br.splice(i,1);burst(q.x,q.y,q.w,q.h,q.v,1);g.n++;scoreEl.textContent=g.n;break;}}
-if(b.y>H+C*2){burst(b.x-C,H-3*C,2*C,2*C,1,1.4);dock(now);return;}}
+if(b.y>g.H+C*2){burst(b.x-C,g.H-3*C,2*C,2*C,1,1.4);dock(now);return;}}
 if(!g.br.length){g.S*=1.06;build();dock(now);}}
 function frame(now){if(!run)return;var dt=Math.min(.05,(now-(prev||now))/1000);prev=now;for(var i=0;i<E.length;i++)E[i]*=g?.84:.955;
 if(g){step(now,dt);g.br.forEach(function(q){rect(q.x,q.y,q.w,q.h,q.v);});rect(Math.round((g.p.x-g.p.w/2)/C)*C,g.p.y,Math.round(g.p.w/C)*C,C,.9);rect(g.b.x-C,g.b.y-C,2*C,2*C,1);}
