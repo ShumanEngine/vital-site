@@ -230,9 +230,7 @@ h2{font-size:clamp(32px,3.6vw,46px);line-height:1.12}
 
 /* hero */
 .hero{position:relative;isolation:isolate;background:var(--ink);color:#fff;padding:clamp(64px,8vw,120px) var(--pad) clamp(72px,9vw,128px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 20% 10%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);transform-origin:20% 10%;animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.65;transform:scale(1)}40%{opacity:1;transform:scale(1.07)}}
-@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.hero-fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:block}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,5vw,80px);align-items:center}
 .kicker{margin:0 0 20px;font-family:var(--lat);font-size:clamp(17px,1.6vw,22px);color:var(--teal);direction:ltr;text-align:right;letter-spacing:-.01em}
 h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
@@ -464,6 +462,7 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
 
 <main>
 <header class="hero">
+    <canvas class="hero-fx" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
         <p class="kicker">Automations with a pulse.</p>
@@ -600,6 +599,27 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
 </script>
 <script>
 (function(){var mb=document.querySelector('.menu-btn'),lb=document.getElementById('site-links');if(!mb||!lb)return;mb.addEventListener('click',function(){var o=lb.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});})();
+</script>
+<script>
+(function(){
+var hero=document.querySelector('.hero'),cv=hero&&hero.querySelector('.hero-fx');if(!cv||!cv.getContext)return;
+var ctx=cv.getContext('2d'),C=8,W,H,cols,rows,E,dpr=Math.min(2,window.devicePixelRatio||1),px=-1,py=-1,last=0,t0=performance.now(),run=true,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/C);rows=Math.ceil(H/C);E=new Float32Array(cols*rows);if(still)draw();}
+function hit(x,y,v){var c=Math.floor(x/C),r=Math.floor(y/C);if(c<0||r<0||c>=cols||r>=rows)return;var i=r*cols+c;if(E[i]<v)E[i]=v;}
+function stamp(x,y){for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++)hit(x+dx*C,y+dy*C,(dx||dy)?.55:1);}
+function at(cx,cy){var r=hero.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;if(px>=0){var d=Math.hypot(x-px,y-py),n=Math.min(60,Math.max(1,Math.ceil(d/(C/2))));for(var k=1;k<=n;k++)stamp(px+(x-px)*k/n,py+(y-py)*k/n);}else stamp(x,y);px=x;py=y;last=performance.now();}
+function ecg(u){if(u<.30)return 0;if(u<.36)return -.18*Math.sin((u-.30)/.06*Math.PI);if(u<.40)return 0;if(u<.43)return .25*(u-.40)/.03;if(u<.47)return .25-1.25*(u-.43)/.04;if(u<.51)return -1+1.25*(u-.47)/.04;if(u<.60)return .25*(1-(u-.51)/.09);if(u<.72)return -.22*Math.sin((u-.60)/.12*Math.PI);return 0;}
+function draw(){ctx.clearRect(0,0,W,H);for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var e=E[r*cols+c],x=c*C,y=r*C;if(e<.04){ctx.fillStyle='rgba(185,230,221,.10)';ctx.fillRect(x+3,y+3,2,2);continue;}var lv=Math.round(e*16);ctx.fillStyle=e>.6?'#B4F6EC':'#2DD4BF';for(var a=0;a<4;a++)for(var b=0;b<4;b++)if(B[b][a]<lv)ctx.fillRect(x+a*2,y+b*2,2,2);}}
+function frame(now){if(!run)return;for(var i=0;i<E.length;i++)E[i]*=.955;if(now-last>1200){var ph=((now-t0)%1000)/1000,head=W*(1-ph),mid=H*.78,amp=Math.min(70,H*.13);for(var s=0;s<6;s++){var x=head+s*2,u=1-x/W,y=mid+ecg((u*3)%1)*amp;hit(x,y,1);hit(x,y+C,.4);}}draw();requestAnimationFrame(frame);}
+size();window.addEventListener('resize',size);
+if(still)return;
+hero.addEventListener('pointermove',function(e){at(e.clientX,e.clientY);});
+hero.addEventListener('touchmove',function(e){var t=e.touches[0];if(t)at(t.clientX,t.clientY);},{passive:true});
+hero.addEventListener('pointerleave',function(){px=py=-1;});hero.addEventListener('touchend',function(){px=py=-1;},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame);}else if(!v)run=false;}).observe(hero);
+requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
