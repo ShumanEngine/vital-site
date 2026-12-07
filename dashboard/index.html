@@ -59,6 +59,15 @@ h3{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:500}
 .call .sec b{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
 .call .sec p{margin:0;white-space:pre-line;line-height:1.55;color:var(--body)}
 .call .sec b.warn{color:#9A3412}
+#t-calls{max-height:640px;overflow:auto;padding-left:4px}
+.call .log{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.call .log button{font-family:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:6px 10px;min-height:32px;cursor:pointer}
+.call .log button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.call .log button.save{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:700}
+.call .log button:disabled{opacity:.45;cursor:default}
+.call .log input{flex:1 1 100%;font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:34px}
+.call .done{font-size:12.5px;color:var(--deep);font-weight:700;margin-top:6px}
+.call .tries{font-size:11.5px;color:#9A3412}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
 th{text-align:right;font-weight:500;color:var(--muted);background:#F7F9FB;padding:10px 14px}
 td{padding:10px 14px;border-top:1px solid #EEF2F5}
@@ -203,8 +212,8 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       today: {
         awaiting_me: [{ business:'מרפאת שיניים לדוגמה', channel:'whatsapp', date:new Date().toISOString() }, { business:'יקב בוטיק לדוגמה', channel:'email', date:new Date().toISOString() }],
         followups: [{ business:'סטודיו פילאטיס לדוגמה', date:new Date().toISOString() }, { business:'אולם אירועים לדוגמה', date:new Date().toISOString() }],
-        calls: [{ business:'חשמלאי לדוגמה', phone:'050-0000001', topic:'כשמחפשים חשמלאי בעיר, העסק לא מופיע בגוגל', offer:'כרטיס גוגל מסודר ודף נחיתה עם כפתור וואטסאפ', script:'שלום, מדבר רז מ-Vital Systems. ראיתי שכשמחפשים חשמלאי באזור שלך, העסק לא מופיע. אני מציע בדיקה חינמית של 20 דקות. מתי נוח לך השבוע?', email:'שלום,\nבדקתי איך העסק מופיע בגוגל, ומצאתי שכשמחפשים חשמלאי באזור הוא לא מופיע בתוצאות.\nאשמח להראות מה אפשר לתקן, בלי התחייבות.', email_sent:false }, { business:'מספרה לדוגמה', phone:'050-0000002', topic:'אין דרך לקבוע תור באינטרנט', offer:'קביעת תורים בוואטסאפ עם תזכורות', script:'שלום, מדבר רז מ-Vital Systems. ראיתי שאצלכם קובעים תור רק בטלפון. אני מציע בדיקה חינמית קצרה.' }, { business:'צימר לדוגמה', phone:'050-0000003', topic:'האתר לא מתאים לטלפון', offer:'אתר חדש עם הזמנה ישירה' }],
-        calls_total: 4,
+        calls: [{ id:1, business:'חשמלאי לדוגמה', phone:'050-0000001', topic:'כשמחפשים חשמלאי בעיר, העסק לא מופיע בגוגל', offer:'כרטיס גוגל מסודר ודף נחיתה עם כפתור וואטסאפ', script:'שלום, מדבר רז מ-Vital Systems. ראיתי שכשמחפשים חשמלאי באזור שלך, העסק לא מופיע. אני מציע בדיקה חינמית של 20 דקות. מתי נוח לך השבוע?', email:'שלום,\nבדקתי איך העסק מופיע בגוגל, ומצאתי שכשמחפשים חשמלאי באזור הוא לא מופיע בתוצאות.\nאשמח להראות מה אפשר לתקן, בלי התחייבות.', email_sent:false }, { id:2, tries:1, business:'מספרה לדוגמה', phone:'050-0000002', topic:'אין דרך לקבוע תור באינטרנט', offer:'קביעת תורים בוואטסאפ עם תזכורות', script:'שלום, מדבר רז מ-Vital Systems. ראיתי שאצלכם קובעים תור רק בטלפון. אני מציע בדיקה חינמית קצרה.' }, { id:3, business:'צימר לדוגמה', phone:'050-0000003', topic:'האתר לא מתאים לטלפון', offer:'אתר חדש עם הזמנה ישירה' }],
+        calls_total: 3,
         meetings: [{ business:'קליניקה לדוגמה', date:new Date(Date.now() + 864e5).toISOString(), action:'שיחת היכרות' }]
       },
       pipeline: { reached:n(1450000), reached_n:sum('reached'), replied:n(620000), replied_n:sum('replied'), meeting:n(310000), meeting_n:sum('meeting'), quoted_n:n(19), quoted_setup_min:n(48000), quoted_setup_max:n(96000), quoted_monthly_min:n(9000), quoted_monthly_max:n(21000) },
@@ -252,6 +261,31 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     return s;
   }
 
+  var RES = [['no_answer','לא ענה'],['interested','ענה – מעוניין'],['call_back','ענה – לחזור אליו'],['not_interested','ענה – לא מעוניין']];
+  function logBox(x, w){
+    var box = el('div', 'log'), pick = null, btns = [];
+    var note = el('input'); note.type = 'text'; note.placeholder = 'הערה (לא חובה), למשל: לדבר עם הבעלים';
+    var save = el('button', 'save', 'שמירה'); save.type = 'button'; save.disabled = true;
+    RES.forEach(function(r){
+      var b = el('button', null, r[1]); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ pick = r[0]; btns.forEach(function(o){ o.setAttribute('aria-pressed', String(o === b)); }); save.disabled = false; });
+      btns.push(b); box.append(b);
+    });
+    box.append(note, save);
+    save.addEventListener('click', async function(){
+      if (!pick) return;
+      save.disabled = true; save.textContent = 'שומר…';
+      var res = demo ? { data: { ok: true, result: pick, tries: (x.tries || 0) + 1, next: (x.tries || 0) + 1 < 3 ? new Date(Date.now() + 864e5).toISOString() : null } } : await sb.rpc('owner_log_call', { p_touch_id: x.id, p_result: pick, p_note: note.value || null });
+      if (res.error) { save.disabled = false; save.textContent = 'שמירה'; alertBox(w, 'השמירה נכשלה. נסה שוב.'); return; }
+      var lbl = RES.filter(function(r){ return r[0] === pick; })[0][1];
+      var extra = pick === 'no_answer' ? (res.data && res.data.next ? ' · יחזור לרשימה ב-' + d8(res.data.next) : ' · ירד מהרשימה אחרי 3 ניסיונות') : (pick === 'interested' ? ' · עבר לפולואפ להיום' : (pick === 'call_back' ? ' · פולואפ בעוד יומיים' : ''));
+      box.replaceWith(el('div', 'done', '✓ נשמר: ' + lbl + extra));
+      var n = $('t-calls-n'); n.dataset.left = String(Math.max(0, Number(n.dataset.left || 0) - 1)); n.textContent = '(נשארו ' + n.dataset.left + ')';
+    });
+    return box;
+  }
+  function alertBox(w, text){ var a = w.querySelector('.err'); if (!a) { a = el('div', 'tries err'); w.append(a); } a.textContent = text; }
+
   function render(d){
     var t = d.totals || {};
     $('banner').classList.toggle('hide', !d.demo);
@@ -276,8 +310,11 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
         if (x.email) sec(x.email_sent ? 'המייל שנשלח אליהם' : 'המייל שהוכן להם (לא נשלח, אז לא להגיד "שלחתי לך")', x.email, x.email_sent ? null : 'warn');
         w.append(dt);
       }
+      if (x.tries) w.append(el('div', 'tries', 'לא ענה ' + x.tries + (x.tries === 1 ? ' פעם' : ' פעמים') + ' עד עכשיו'));
+      if (x.id != null) w.append(logBox(x, w));
       return w; }, 'אין שיחות להיום.');
-    $('t-calls-n').textContent = td.calls_total > (td.calls || []).length ? '(' + (td.calls || []).length + ' מתוך ' + td.calls_total + ')' : '';
+    $('t-calls-n').dataset.left = String((td.calls || []).length);
+    $('t-calls-n').textContent = (td.calls || []).length ? '(' + (td.calls || []).length + ')' : '';
     list($('t-meet'), td.meetings, function(x){ var r = el('div', 'item'); r.append(el('span', null, x.business + (x.action ? ' – ' + x.action : '')), el('small', null, d8(x.date))); return r; }, 'אין פגישות בשבוע הקרוב.');
 
     var k = $('kpis'); k.replaceChildren();
