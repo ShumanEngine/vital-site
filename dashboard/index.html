@@ -42,7 +42,7 @@ h3{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:500}
 .fn{margin-bottom:10px}.fn .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
 .fn .bar{height:28px}.fn .d{font-size:12px;color:#8A4B00;min-height:15px;margin-top:3px}
 .q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #EEF2F5;font-size:14px}.q:last-child{border-bottom:0}.q b{font-size:20px}
-.todo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .todo .col{min-width:0}
 .item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF2F5;font-size:14px}
 .item:last-child{border-bottom:0}
@@ -59,7 +59,12 @@ h3{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:500}
 .call .sec b{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
 .call .sec p{margin:0;white-space:pre-line;line-height:1.55;color:var(--body)}
 .call .sec b.warn{color:#9A3412}
-#t-calls{max-height:640px;overflow:auto;padding-left:4px}
+#t-calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+#t-calls .call{border-bottom:1px solid #EEF2F5!important}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{font-family:inherit;font-size:15px;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 16px;min-height:44px;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--deep)}
+@media (max-width:760px){#t-calls{grid-template-columns:1fr}}
 .call .log{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .call .log button{font-family:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:6px 10px;min-height:32px;cursor:pointer}
 .call .log button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -119,13 +124,24 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       </div>
     </div>
 
+    <nav class="tabs" role="tablist" aria-label="תצוגה">
+      <button type="button" role="tab" id="tab-main" data-v="main" aria-selected="true">ראשי</button>
+      <button type="button" role="tab" id="tab-calls" data-v="calls" aria-selected="false">שיחות ללקוחות <span id="t-calls-n"></span></button>
+    </nav>
+
+    <section id="v-calls" class="card hide" aria-label="שיחות ללקוחות">
+      <h2>שיחות להיום</h2>
+      <p class="note" style="margin:0 0 10px">לכל שיחה: על מה לדבר, מה להגיד, וסימון התוצאה אחרי השיחה.</p>
+      <div id="t-calls"></div>
+    </section>
+
+    <div id="v-main" style="display:flex;flex-direction:column;gap:18px">
     <section class="card" aria-label="מה לעשות היום">
       <h2>מה לעשות היום</h2>
       <div class="todo">
         <div class="col"><h3>ענו ומחכים לך</h3><div id="t-await"></div></div>
         <div class="col"><h3>פולואפ שהגיע זמנו</h3><div id="t-follow"></div></div>
-        <div class="col"><h3>שיחות להיום <span id="t-calls-n"></span></h3><div id="t-calls"></div></div>
-        <div class="col"><h3>פגישות השבוע</h3><div id="t-meet"></div></div>
+                <div class="col"><h3>פגישות השבוע</h3><div id="t-meet"></div></div>
       </div>
     </section>
 
@@ -178,6 +194,7 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
       </section>
     </div>
     <p class="sub" style="font-size:12px">הנתונים מתעדכנים מה-CRM בכל טעינה. ליד נספר לערוץ שבו ענה, או לערוץ הראשון שבו פנית אליו.</p>
+    </div>
   </main>
 </div>
 
@@ -290,7 +307,8 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     var t = d.totals || {};
     $('banner').classList.toggle('hide', !d.demo);
     $('pipe-card').classList.toggle('hide', !!d.demo);
-    $('title').textContent = d.demo ? 'מאיפה מגיעים הלקוחות' : 'מאיפה מגיעים הלקוחות של Vital';
+    $('title').dataset.main = d.demo ? 'מאיפה מגיעים הלקוחות' : 'מאיפה מגיעים הלקוחות של Vital';
+    if (location.hash !== '#calls') $('title').textContent = $('title').dataset.main;
     $('since').textContent = days ? ('מ-' + new Date(d.since).toLocaleDateString('he-IL') + ' ועד היום') : 'מאז ההתחלה';
 
     var td = d.today || {};
@@ -424,6 +442,18 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     $('send').disabled = false;
   });
 
+  function view(v){
+    var calls = v === 'calls';
+    $('v-calls').classList.toggle('hide', !calls); $('v-main').classList.toggle('hide', calls);
+    $('tab-main').setAttribute('aria-selected', String(!calls)); $('tab-calls').setAttribute('aria-selected', String(calls));
+    document.querySelector('#app .seg').classList.toggle('hide', calls);
+    $('title').textContent = calls ? 'שיחות ללקוחות' : ($('title').dataset.main || 'מאיפה מגיעים הלקוחות של Vital');
+    $('since').classList.toggle('hide', calls);
+    try { history.replaceState(null, '', location.pathname + location.search + (calls ? '#calls' : '')); } catch (e) {}
+  }
+  $('tab-main').addEventListener('click', function(){ view('main'); });
+  $('tab-calls').addEventListener('click', function(){ view('calls'); });
+  view(location.hash === '#calls' ? 'calls' : 'main');
   $('logout').addEventListener('click', async function(){ await sb.auth.signOut(); signedIn = false; demo = false; show('login'); });
 
   sb.auth.onAuthStateChange(function(ev, session){ if (ev === 'SIGNED_IN' && session) { signedIn = true; load(); } });
