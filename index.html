@@ -637,14 +637,14 @@ function draw(){ctx.clearRect(0,0,W,H);for(var r=0;r<rows;r++)for(var c=0;c<cols
 var PL=[[-1,-.15],[-.5,-.15],[.05,1],[.62,-1],[.75,-.15],[1,-.15]];
 function dseg(px0,py0,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px0-ax)*dx+(py0-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px0-ax-t*dx,py0-ay-t*dy);}
 var SH=[
-function(x,y){var X=x*1.25,Y=-(y*1.25)+.25,q=X*X+Y*Y-1;return q*q*q-X*X*Y*Y*Y<=0;},
+function(x,y){var X=x*1.2,Y=-(y*1.15)+.2,q=X*X+Y*Y-1;return q*q*q-X*X*Y*Y*Y<=0;},
 function(x,y,cx,cy,X,Y,sx,sy){var m=1e9;for(var i=1;i<PL.length;i++)m=Math.min(m,dseg(cx,cy,X+PL[i-1][0]*sx,Y+PL[i-1][1]*sy,X+PL[i][0]*sx,Y+PL[i][1]*sy));return m<17;},
 function(x,y){var r=Math.hypot(x,y);return r>.58&&r<1.02;},
 function(x,y){return Math.abs(y-.6*Math.sin(x*Math.PI*1.5))<.34;},
 function(x,y){var r=Math.hypot(x,y);return (r>.8&&r<1.04)||Math.hypot(x+.36,y+.3)<.18||Math.hypot(x-.36,y+.3)<.18||(r>.4&&r<.6&&y>.12);},
 function(x,y){var d=Math.abs(x)+Math.abs(y);return d<1.02&&(d>.62||d<.24);},
 function(x,y){return y>-1.05&&Math.abs(x)<=(y+1.05)/2&&!(Math.abs(x)<(y+1)/2-.38&&y<.55);}];
-function build(now){var bw=4*C,bh=2*C,pw=bw+C,ph=bh+C,top=8*C,hb=Math.max(6*ph,Math.min(12*ph,g.H*.42)),n=Math.floor((W-4*C+C)/pw),m=Math.floor(hb/ph),left=Math.round((W-(n*pw-C))/2/C)*C,X=W/2,sy=(m*ph-C)/2,Y=top+sy,sx=Math.min(W/2-2*C,sy*1.7),f=SH[g.lv%SH.length];g.br=[];
+function build(now){var bw=3*C,bh=2*C,pw=bw+C,ph=bh+C,top=8*C,hb=Math.max(7*ph,Math.min(14*ph,g.H*.5)),n=Math.floor((W-4*C+C)/pw),m=Math.floor(hb/ph),left=Math.round((W-(n*pw-C))/2/C)*C,X=W/2,sy=(m*ph-C)/2,Y=top+sy,sx=Math.min(W/2-2*C,sy*1.7),f=SH[g.lv%SH.length];g.br=[];
 for(var r=0;r<m;r++)for(var c=0;c<n;c++){var cx=left+c*pw+bw/2,cy=top+r*ph+bh/2,x=(cx-X)/sx,y=(cy-Y)/sy;if(Math.abs(x)<=1.06&&f(x,y,cx,cy,X,Y,sx,sy))g.br.push({x:left+c*pw,y:top+r*ph,w:bw,h:bh,v:.82-.3*(r/m),a:now+250+Math.min(1.4,Math.hypot(x,y))*420});}
 if(g.br.length<4){g.lv++;build(now);}}
 function burst(x,y,w,h,v,f){for(var yy=y;yy<y+h;yy+=C)for(var xx=x;xx<x+w;xx+=C)parts.push({x:xx+C/2,y:yy+C/2,vx:(Math.random()-.5)*240*f,vy:-(Math.random()*180+60)*f,l:1,v:v});}
