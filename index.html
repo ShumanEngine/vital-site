@@ -637,7 +637,7 @@ function draw(){ctx.clearRect(0,0,W,H);for(var r=0;r<rows;r++)for(var c=0;c<cols
 var PL=[[-1,-.15],[-.5,-.15],[.05,1],[.62,-1],[.75,-.15],[1,-.15]];
 function dseg(px0,py0,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px0-ax)*dx+(py0-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px0-ax-t*dx,py0-ay-t*dy);}
 var SH=[
-function(x,y){var X=x*1.2,Y=-(y*1.15)+.2,q=X*X+Y*Y-1;return q*q*q-X*X*Y*Y*Y<=0;},
+function(x,y,cx,cy,X,Y,sx,sy){var u=(cx-X)/sy;return Math.hypot(u-.5,y+.42)<.56||Math.hypot(u+.5,y+.42)<.56||(y>-.42&&y<1&&Math.abs(u)<=1.04*(1-y)/1.42);},
 function(x,y,cx,cy,X,Y,sx,sy){var m=1e9;for(var i=1;i<PL.length;i++)m=Math.min(m,dseg(cx,cy,X+PL[i-1][0]*sx,Y+PL[i-1][1]*sy,X+PL[i][0]*sx,Y+PL[i][1]*sy));return m<17;},
 function(x,y){var r=Math.hypot(x,y);return r>.58&&r<1.02;},
 function(x,y){return Math.abs(y-.6*Math.sin(x*Math.PI*1.5))<.34;},
