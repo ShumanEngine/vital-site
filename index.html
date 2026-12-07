@@ -640,10 +640,10 @@ var PAT=[
 function(c,r,n,m){var o=Math.max(0,Math.floor((m-6)/2)),x=md(c+3,8),y=r-o;return x<7&&y>=0&&y<6&&HT[y][x]==='#';},
 function(c,r,n,m){var t=Math.abs(md(c,8)-4),k=Math.round(t*(m-3)/4);return r-k>=0&&r-k<3;},
 function(c,r){return md(c+r,2)===0;},
-function(c,r,n,m){var y0=(m-1)/2,a=(m-3)/2;return Math.abs(r-(y0+a*Math.sin(c*Math.PI*2/12)))<1.05;},
+function(c,r,n,m){var y0=(m-1)/2,a=(m-3)/2;return Math.abs(r-(y0+a*Math.cos(c*Math.PI*2/12)))<1.05;},
 function(c,r){return Math.abs(md(c+3,6)-3)+Math.abs(md(r+3,6)-3)===2;},
-function(c,r){return (Math.abs(c)&r)===0;},
-function(c,r){return r%2===0||md(c,2)===0;}];
+function(c,r,n,m){return r>=Math.round(Math.abs(md(c+4,8)-4)*(m-1)/4);},
+function(c,r){return r%2===0?md(c,4)!==2:md(c,4)===0;}];
 function build(now){var bw=4*C,bh=2*C,pw=bw+C,ph=bh+C,top=8*C,n=Math.floor((W-2*C+C)/pw),m=Math.max(6,Math.min(8,Math.floor(g.H*.42/ph)));if(n%2===0)n--;var tw=n*pw-C,left=Math.round((W-tw)/2/C)*C,f=PAT[g.lv%PAT.length],mid=(n-1)/2;g.br=[];
 for(var r=0;r<m;r++)for(var c=0;c<n;c++){if(f(c-mid,r,n,m))g.br.push({x:left+c*pw,y:top+r*ph,w:bw,h:bh,v:.82-.3*(r/m),a:now+200+Math.abs(c-mid)/(mid||1)*380+r*40});}
 if(g.br.length<6){g.lv++;build(now);}}
