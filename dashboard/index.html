@@ -442,17 +442,17 @@ td{padding:10px 14px;border-top:1px solid #EEF2F5}
     $('send').disabled = false;
   });
 
-  function view(v){
+  function view(v, user){
     var calls = v === 'calls';
     $('v-calls').classList.toggle('hide', !calls); $('v-main').classList.toggle('hide', calls);
     $('tab-main').setAttribute('aria-selected', String(!calls)); $('tab-calls').setAttribute('aria-selected', String(calls));
     document.querySelector('#app .seg').classList.toggle('hide', calls);
     $('title').textContent = calls ? 'שיחות ללקוחות' : ($('title').dataset.main || 'מאיפה מגיעים הלקוחות של Vital');
     $('since').classList.toggle('hide', calls);
-    try { history.replaceState(null, '', location.pathname + location.search + (calls ? '#calls' : '')); } catch (e) {}
+    if (user) { try { history.replaceState(null, '', location.pathname + location.search + (calls ? '#calls' : '')); } catch (e) {} }
   }
-  $('tab-main').addEventListener('click', function(){ view('main'); });
-  $('tab-calls').addEventListener('click', function(){ view('calls'); });
+  $('tab-main').addEventListener('click', function(){ view('main', true); });
+  $('tab-calls').addEventListener('click', function(){ view('calls', true); });
   view(location.hash === '#calls' ? 'calls' : 'main');
   $('logout').addEventListener('click', async function(){ await sb.auth.signOut(); signedIn = false; demo = false; show('login'); });
 
