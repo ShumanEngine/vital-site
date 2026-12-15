@@ -51,7 +51,7 @@
     "ויטל סיסטמס",
     "וייטל סיסטמס"
    ],
-   "slogan": "ליווי שלם בפיתוח ושיווק העסק",
+   "slogan": "Automations with a pulse.",
    "description": "סוכנות שיווק דיגיטלי ואוטומציות לעסקים קטנים ובינוניים בישראל: קמפיינים ולידים, מערכת לניהול לקוחות (CRM), בוטים ואוטומציות בוואטסאפ, אתרים מותאמים לגוגל ולמנועי AI, לוח בקרה ופיתוח עסקי.",
    "telephone": "+972552528654",
    "areaServed": {
@@ -192,8 +192,8 @@ h2{font-size:clamp(32px,3.6vw,46px);line-height:1.12}
 .dark .lede{color:var(--soft)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:clamp(36px,4vw,56px)}
 .head .lede{margin-top:12px}
-.go{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:500;color:var(--deep);text-decoration:none;white-space:nowrap}
-.go::after{content:"";width:22px;height:9px;border-radius:5px;background:var(--teal)}
+.go{display:inline;font-size:17px;font-weight:500;color:var(--deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--teal);white-space:nowrap}
+.more{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px 32px}
 .go:hover{color:var(--ink)}
 .dark .go{color:#fff}
 
@@ -297,7 +297,6 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows li{display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:6px 64px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .rows h3{font-size:22px;font-weight:500;display:flex;align-items:center;gap:14px}
-.rows h3::before{content:"";width:22px;height:9px;border-radius:5px;background:var(--teal);flex:0 0 auto}
 .rows p{margin:0;font-size:18.5px;line-height:1.7;color:var(--body)}
 .rows h3 a{color:inherit;text-decoration:none}
 .rows h3 a:hover{color:var(--deep)}
@@ -308,7 +307,7 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
 /* steps */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;counter-reset:s}
 .steps li{counter-increment:s;border-top:1px solid #2C4762;padding-top:22px}
-.steps li::before{content:counter(s);display:block;font-family:var(--lat);font-size:40px;font-weight:700;color:var(--teal);line-height:1;margin-bottom:16px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--lat);font-size:14px;font-weight:500;letter-spacing:1px;color:var(--teal);line-height:1;margin-bottom:14px}
 .steps h3{font-size:21px;font-weight:500;margin-bottom:8px}
 .steps p{margin:0;font-size:17px;line-height:1.7;color:var(--soft)}
 @media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -482,13 +481,13 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
     <div class="wrap hero-grid">
       <div>
         <p class="kicker">Automations with a pulse.</p>
-        <h1>ליווי שלם בפיתוח<br>ושיווק העסק</h1>
-        <p class="lede">שיווק דיגיטלי, ניהול לקוחות ואוטומציות בוואטסאפ לעסקים קטנים ובינוניים. מערכת אחת שמביאה פניות ולא מפספסת אף אחת.</p>
+        <h1>שיווק דיגיטלי ואוטומציות<br>לעסקים קטנים ובינוניים</h1>
+        <p class="lede">אנחנו מביאים לכם פניות ובונים את המערכת שמטפלת בהן: מענה בוואטסאפ, תזכורות ומעקב עד הסגירה. אתם מתעסקים בעבודה עצמה.</p>
         <div class="actions">
           <a class="btn btn-main" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1WJ5uwpZSthzxP-E3uQes1f2GxsuGj_B2JS0AfRZKQ2nBji2Ug1alQejsA65leKBruVEe9xMb1" target="_blank" rel="noopener">לקביעת שיחת היכרות</a>
           <a class="btn btn-ghost" href="https://wa.me/972552528654" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
         </div>
-        <p class="note">שיחת היכרות של 20 דקות, ללא עלות.</p>
+        <p class="note">20 דקות בטלפון או בזום, בלי התחייבות.</p>
       </div>
       <nav class="spine" aria-label="מה אנחנו עושים">
         <a href="/services/#svc-marketing" class="v1">שיווק</a>
@@ -500,21 +499,21 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
 
 <section>
     <div class="wrap">
-      <div class="head"><div><h2>נשמע מוכר?</h2><p class="lede">רוב העסקים שפונים אלינו נתקעים באחד משני מקומות.</p></div></div>
+      <div class="head"><div><h2>איפה זה נתקע בדרך כלל</h2></div></div>
       <div class="paths">
         <div class="path">
           <p class="say">"אין מספיק פניות."</p>
           <h3>שיווק שמביא פניות</h3>
-          <p>קמפיינים, דפי נחיתה ותוכן שמביאים פניות. בכל חודש מודדים ומשפרים.</p>
+          <p>קמפיינים בגוגל ובמטא ודף נחיתה אחד שעובד. כל חודש בודקים מה הביא לקוחות ומה רק עלה כסף.</p>
         </div>
         <div class="path">
           <p class="say">"יש פניות, אבל חלק מהן הולכות לאיבוד."</p>
           <h3>מערכת ששומרת על כל פנייה</h3>
-          <p>מערכת שרושמת כל פנייה, עונה מהר ומזכירה מתי לחזור ללקוח.</p>
+          <p>כל הודעה בוואטסאפ, טופס או שיחה נרשמת במקום אחד. מי שלא חזר ללקוח מקבל תזכורת.</p>
         </div>
       </div>
       <div class="combo">
-        <p><b>צריכים את שניהם?</b> אנחנו מחברים את שניהם למערכת אחת, מהפנייה הראשונה ועד הלקוח המשלם.</p>
+        <p>ברוב המקרים צריך את שניהם, ואז זו אותה מערכת מהפנייה הראשונה ועד התשלום.</p>
         <a class="btn btn-ink" href="/contact/">בואו נדבר</a>
       </div>
     </div>
@@ -522,55 +521,58 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
 
 <section class="white">
     <div class="wrap">
-      <div class="head"><div><h2>מה אנחנו בונים?</h2><p class="lede">שישה רכיבים שיוצרים יחד גב עסקי. מתחילים ממה שחסר.</p></div><a class="go" href="/services/">פירוט מלא</a></div>
+      <div class="head"><div><h2>מה אנחנו עושים</h2><p class="lede">לא כל עסק צריך את כל אלה. בדרך כלל מתחילים מאחד.</p></div></div>
       <ul class="rows">
         <li><h3><a href="/services/#svc-marketing">שיווק ולידים</a></h3><p>קמפיינים ודפי נחיתה שמביאים פניות.</p></li>
         <li><h3><a href="/services/#svc-crm">ניהול לקוחות ומכירות</a></h3><p>כל הפניות במקום אחד, עד הסגירה.</p></li>
         <li><h3><a href="/services/#svc-automation">אוטומציות</a></h3><p>הודעות, תזכורות והצעות מחיר שנשלחים מעצמם.</p></li>
         <li><h3><a href="/services/#svc-web">מיתוג ואתר</a></h3><p>אתר שמופיע בגוגל וב-ChatGPT ומוביל לפנייה.</p></li>
-        <li><h3><a href="/services/#svc-numbers">המספרים במקום אחד</a></h3><p>פניות, מקורות וסגירות במסך אחד.</p></li>
+        <li><h3><a href="/services/#svc-numbers">דשבורד</a></h3><p>כמה פניות הגיעו, מאיפה, וכמה מהן נסגרו.</p></li>
         <li><h3><a href="/services/#svc-advice">פיתוח עסקי</a></h3><p>תמחור, שותפויות ותוכנית צמיחה.</p></li>
       </ul>
-      <p style="margin-top:28px"><a class="go" href="/marketing-automation/">איך שיווק ואוטומציה עובדים יחד</a></p>
+      <p class="more"><a class="go" href="/services/">פירוט כל השירותים</a><a class="go" href="/marketing-automation/">איך שיווק ואוטומציה עובדים יחד</a></p>
     </div>
   </section>
 
 <section>
     <div class="wrap">
-      <div class="head"><div><h2>איך זה נראה בפועל?</h2><p class="lede">תרחישים לדוגמה של תהליכים שמחליפים עבודה ידנית.</p></div><a class="go" href="/examples/">לכל הדוגמאות</a></div>
+      <div class="head"><div><h2>דוגמאות</h2><p class="lede">תהליכים שמחליפים עבודה ידנית. אלה תרחישים להמחשה.</p></div></div>
       <div class="pairs">
         <div class="pair"><small>תרחיש לדוגמה: לכל עסק שמקבל פניות</small><h3>מענה לכל פנייה תוך דקה</h3><p>כל פנייה מקבלת תשובה מיידית ונכנסת למעקב.</p></div>
         <div class="pair"><small>תרחיש לדוגמה: עסק עם הרבה שאלות חוזרות</small><h3>מענה אוטומטי לשאלות נפוצות</h3><p>שאלות על שעות, מחירים וזמינות נענות מיד.</p></div>
       </div>
+      <p class="more"><a class="go" href="/examples/">עוד דוגמאות</a></p>
     </div>
   </section>
 
 <section class="dark">
     <div class="wrap">
-      <div class="head"><div><h2>איך זה עובד?</h2><p class="lede">מתחילים ממה שהכי דחוף ובונים משם.</p></div><a class="go" href="/process/">כל השלבים</a></div>
+      <div class="head"><div><h2>איך מתחילים</h2></div></div>
       <ol class="steps">
         <li><h3>שיחת היכרות</h3><p>20 דקות, ללא עלות.</p></li>
         <li><h3>הצעה מסודרת</h3><p>מה בדיוק נבנה לכם וכמה זה יעלה.</p></li>
         <li><h3>הקמה והטמעה</h3><p>מקימים, מחברים ומדריכים.</p></li>
         <li><h3>ליווי שוטף</h3><p>בכל חודש בודקים את הנתונים ומשפרים.</p></li>
       </ol>
+      <p class="more"><a class="go" href="/process/">התהליך בפירוט</a></p>
     </div>
   </section>
 
 <section class="white">
     <div class="wrap">
-      <div class="head"><div><h2>לפי תחום</h2><p class="lede">כל תחום עובד אחרת, ולכן גם המערכת שאנחנו בונים לו.</p></div><a class="go" href="/industries/">לכל התחומים</a></div>
+      <div class="head"><div><h2>לפי תחום</h2></div></div>
       <ul class="rows">
         <li><h3><a href="/clinics/">אוטומציה ושיווק לקליניקות</a></h3><p>קביעת תורים אונליין, תזכורות בוואטסאפ ופחות ביטולים.</p></li>
         <li><h3><a href="/industries/real-estate/">אוטומציה ושיווק לנדל"ן</a></h3><p>מענה מיידי לכל ליד ותיאום סיורים בלי טלפונים הלוך וחזור.</p></li>
       </ul>
       <p class="lede" style="margin-top:36px">אנחנו מלווים גם מוזיקאים בבוקינג, בשיווק ובתוכן. <a href="/musicians/">קידום מוזיקאים</a></p>
+      <p class="more"><a class="go" href="/industries/">כל התחומים</a></p>
     </div>
   </section>
 
 <section class="dark cta" id="cta">
   <div class="wrap">
-    <div><h2>לא בטוחים מה מתאים לכם?</h2><p class="lede">זה בדיוק מה שבודקים בשיחת ההיכרות. 20 דקות, ללא עלות.</p></div>
+    <div><h2>נתחיל בשיחה</h2><p class="lede">20 דקות. מספרים לנו איך העסק עובד היום, ואנחנו אומרים ביושר אם ובמה נוכל לעזור.</p></div>
     <div class="side">
       <a class="btn btn-main" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1WJ5uwpZSthzxP-E3uQes1f2GxsuGj_B2JS0AfRZKQ2nBji2Ug1alQejsA65leKBruVEe9xMb1" target="_blank" rel="noopener">לקביעת שיחת היכרות</a>
       <a class="btn btn-ghost" href="https://wa.me/972552528654" target="_blank" rel="noopener">וואטסאפ <bdi>055-252-8654</bdi></a>
@@ -590,7 +592,7 @@ h1{font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.02em}
             <rect x="0" y="68" width="30" height="11" rx="5.5" fill="#fff"/></svg>
           <span style="color:#fff"><b>Vital</b> Systems</span>
         </a>
-        <p>ליווי שלם בפיתוח ושיווק העסק. שיווק דיגיטלי, ניהול לקוחות (CRM), בוטים ואוטומציות לעסקים קטנים ובינוניים בישראל.</p>
+        <p>שיווק דיגיטלי, ניהול לקוחות (CRM), בוטים ואוטומציות לעסקים קטנים ובינוניים בישראל.</p>
       </div>
       <div>
         <h3>האתר</h3>
