@@ -674,6 +674,7 @@ if(g){step(now,dt);g.br.forEach(function(q){var k=Math.max(0,Math.min(1,(now-q.a
 for(var j=parts.length-1;j>=0;j--){var t=parts[j];t.vy+=700*dt;t.x+=t.vx*dt;t.y+=t.vy*dt;t.l-=dt*1.2;if(t.l<=0||t.y>H){parts.splice(j,1);continue;}hit(t.x,t.y,t.l*t.v);}
 draw();if(g){paddle();if(!g.next)ball();}else pulse(now);requestAnimationFrame(frame);}
 size();window.addEventListener('resize',function(){size();if(g)close();});
+if('ResizeObserver' in window){var lw=0,lh=0;new ResizeObserver(function(){var r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>1){lw=r.width;lh=r.height;if(!g)size();}}).observe(hero);}
 if(still)return;
 hero.addEventListener('pointermove',function(e){at(e.clientX,e.clientY);});
 hero.addEventListener('touchstart',function(e){if(g){var t=e.touches[0];if(t)at(t.clientX,t.clientY);}},{passive:true});
